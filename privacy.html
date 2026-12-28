@@ -4,42 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FullSnap Privacy Policy</title>
-    <style>
-      :root {
-        color-scheme: light;
-        --ink: #12211f;
-        --muted: #5b6b68;
-        --brand: #0f766e;
-        --bg: #f4f7f7;
-        --card: #ffffff;
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        font-family: "Segoe UI", sans-serif;
-        background: var(--bg);
-        color: var(--ink);
-      }
-      main {
-        max-width: 760px;
-        margin: 0 auto;
-        padding: 48px 24px;
-      }
-      .card {
-        background: var(--card);
-        border-radius: 16px;
-        padding: 32px;
-        box-shadow: 0 10px 30px rgba(18, 33, 31, 0.08);
-      }
-      h1, h2 { color: var(--ink); }
-      p, li { line-height: 1.6; color: var(--muted); }
-      a { color: var(--brand); }
-    </style>
+    <link rel="icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main>
-      <article class="card">
-        <p><a href="index.html">FullSnap</a></p>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="index.html">
+          <img src="assets/icon.png" alt="" />
+          FullSnap
+        </a>
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap policy">
+      <article>
         <h1>Privacy Policy</h1>
         <p>Last updated: 28 December 2026</p>
         <p>FullSnap is a browser extension that captures screenshots of pages you choose to capture.</p>
@@ -61,5 +44,12 @@
         <p>For support, use the contact email on the FullSnap Chrome Web Store listing.</p>
       </article>
     </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <span>FullSnap</span>
+        <a href="index.html">Back to home</a>
+      </div>
+    </footer>
   </body>
 </html>
