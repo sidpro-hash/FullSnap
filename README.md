@@ -12,6 +12,17 @@ FullSnap is a free, open-source browser extension that captures an entire webpag
 - **Edge:** open the same link in Edge and allow extensions from other stores when asked.
 - **Firefox:** not listed yet. Until then, [build it from source](#build-from-source).
 
+### Manual install for Chrome and Edge
+
+Use this if the store page will not open on your network. On a work device, check that your company allows it.
+
+1. Download [FullSnap-Chrome-Edge.zip](https://github.com/sidpro-hash/FullSnap/releases/latest/download/FullSnap-Chrome-Edge.zip). On the Releases page, do not choose "Source code", because that will not load.
+2. Extract it and keep the `FullSnap` folder somewhere permanent, such as Documents.
+3. Open `chrome://extensions` or `edge://extensions` and turn on **Developer mode**.
+4. Click **Load unpacked** and choose the `FullSnap` folder.
+
+Manual installs do not update themselves. To update, replace the `FullSnap` folder with the one from the new zip, then click the reload button on FullSnap's card. Do not click **Remove**, because that deletes your history and options.
+
 ## Features
 
 - Capture the full page with one click or `Alt+Shift+P`
@@ -71,7 +82,7 @@ npm run build
 | `npm run typecheck` | Checks types |
 | `npm test` | Runs the unit tests |
 | `npm run verify` | Checks `dist/chrome` in real Chrome. Takes about two minutes |
-| `npm run package` | Creates the store packages in `store/` |
+| `npm run package` | Creates the store packages and manual-install zip in `store/` |
 
 | Folder | Contents |
 | --- | --- |

@@ -1,6 +1,8 @@
-// Builds the store packages for the version in package.json. Run `npm run build` first.
+// Builds the store packages and the manual-install zip for the version in package.json.
+// Run `npm run build` first.
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -22,6 +24,26 @@ for (const target of ["chrome", "firefox"]) {
     throw new Error(`dist/${target} is version ${manifest.version}, expected ${version}. Run npm run build.`);
   }
   zip(join("dist", target), `fullsnap-${target}-${version}.zip`);
+}
+
+// The name has no version so that the releases/latest/download link always works.
+const manualZip = "FullSnap-Chrome-Edge.zip";
+const manual = mkdtempSync(join(tmpdir(), "fullsnap-manual-"));
+try {
+  const folder = join(manual, "FullSnap");
+  cpSync(join("dist", "chrome"), folder, { recursive: true });
+  // The store's public key gives this copy the store's extension ID, so history and options survive
+  // updates and folder moves. The store sets the key itself, so it is left out of the store package.
+  const key = readFileSync("manifests/chrome-store-key.txt", "utf8").trim();
+  const manifest = JSON.parse(readFileSync(join(folder, "manifest.json"), "utf8"));
+  writeFileSync(join(folder, "manifest.json"), `${JSON.stringify({ ...manifest, key }, null, 2)}\n`);
+  const steps = readFileSync("scripts/manual-install.txt", "utf8").replace("{version}", version);
+  writeFileSync(join(manual, "INSTALL.txt"), steps.replace(/\r?\n/g, "\r\n"));
+  zip(manual, manualZip);
+  const hash = createHash("sha256").update(readFileSync(join("store", manualZip))).digest("hex");
+  writeFileSync(join("store", "SHA256SUMS.txt"), `${hash}  ${manualZip}\n`);
+} finally {
+  rmSync(manual, { recursive: true, force: true });
 }
 
 const staging = mkdtempSync(join(tmpdir(), "fullsnap-sources-"));
