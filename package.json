@@ -1,0 +1,34 @@
+{
+  "name": "fullsnap",
+  "version": "1.1.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "author": "Siddharth Gabu",
+  "homepage": "https://sidpro-hash.github.io/FullSnap/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sidpro-hash/FullSnap.git"
+  },
+  "description": "Free full-page screenshot capture, editor, and export for Chrome, Edge, and Firefox.",
+  "type": "module",
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "build:chrome": "node scripts/build.mjs chrome",
+    "build:firefox": "node scripts/build.mjs firefox",
+    "build": "npm run icons && npm run build:chrome && npm run build:firefox",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify": "node scripts/verify-release.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7",
+    "vitest": "^3.2.7"
+  }
+}

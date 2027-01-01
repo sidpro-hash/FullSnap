@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FullSnap Capture</title>
+    <link rel="stylesheet" href="/src/pages/shared.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="/icons/icon32.png" alt="" />
+        FullSnap
+      </div>
+      <div class="spacer"></div>
+      <button class="btn ghost" id="filesBtn">Files</button>
+      <button class="btn ghost" id="optionsBtn">Options</button>
+      <button class="btn primary" id="downloadImageTop" hidden>Download image</button>
+      <button class="btn" id="editBtnTop" hidden>Edit</button>
+    </header>
+    <main class="page">
+      <section class="card">
+        <h1 id="title">Assembling screenshot…</h1>
+        <p class="muted" id="meta">Please wait while FullSnap stitches the captured page.</p>
+        <p class="error" id="error" hidden></p>
+        <div class="preview-wrap" id="preview" hidden></div>
+        <div class="row" id="actions" hidden>
+          <button class="btn primary" id="downloadImage">Download image</button>
+          <button class="btn" id="downloadPdf">Download PDF</button>
+          <button class="btn" id="copyBtn">Copy image</button>
+          <button class="btn" id="editBtn">Edit</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/pages/result/main.ts"></script>
+  </body>
+</html>

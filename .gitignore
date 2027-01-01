@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.vite/
+
+# Browser profiles created by the check scripts
+tmp-*/
+
+# Kept on this PC only: planning notes, listing text, and store packages
+PLAN.md
+store/

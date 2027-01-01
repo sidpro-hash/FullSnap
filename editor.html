@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FullSnap Editor</title>
+    <link rel="stylesheet" href="/src/pages/shared.css" />
+    <link rel="stylesheet" href="/src/pages/editor/editor.css" />
+  </head>
+  <body>
+    <header class="topbar editor-bar">
+      <div class="brand">
+        <img src="/icons/icon32.png" alt="" />
+        Editor
+      </div>
+      <div class="menu">
+        <button class="btn ghost" id="shapesBtn">Shapes</button>
+        <div class="dropdown" id="shapesMenu" hidden>
+          <button data-tool="rect">Rectangle <kbd>R</kbd></button>
+          <button data-tool="oval">Oval <kbd>O</kbd></button>
+          <button data-tool="line">Line <kbd>L</kbd></button>
+          <button data-tool="arrow">Arrow <kbd>A</kbd></button>
+          <button data-tool="text">Text <kbd>T</kbd></button>
+          <button data-tool="redact" title="Covers content with solid black. Best for private information.">Redact <kbd>X</kbd></button>
+          <button data-tool="pixelate">Pixelate <kbd>M</kbd></button>
+          <button data-tool="blur">Blur <kbd>B</kbd></button>
+          <button data-tool="sticker">Stickers</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button class="btn ghost" id="formatBtn">Formatting</button>
+        <div class="dropdown" id="formatMenu" hidden>
+          <button data-format="crop">Crop Image <kbd>C</kbd></button>
+          <button data-format="urldate">URL / Date <kbd>U</kbd></button>
+          <button data-format="padding">Padding / Border <kbd>P</kbd></button>
+        </div>
+      </div>
+      <button class="btn ghost" id="undoBtn">Undo (0)</button>
+      <button class="btn ghost" id="redoBtn">Redo (0)</button>
+      <button class="btn ghost" id="zoomOut">−</button>
+      <span id="zoomLabel">100%</span>
+      <button class="btn ghost" id="zoomIn">+</button>
+      <select id="partSelect" aria-label="Part of the capture" hidden></select>
+      <div class="spacer"></div>
+      <span id="exportStatus" role="status"></span>
+      <button class="btn" id="selectBtn">Select</button>
+      <button class="btn" id="copyBtn">Copy</button>
+      <button class="btn" id="pdfBtn">PDF</button>
+      <button class="btn primary" id="downloadBtn">Download</button>
+    </header>
+    <div class="editor-shell">
+      <aside class="layers">
+        <h2>Layers</h2>
+        <div id="layerList"></div>
+        <div class="tool-panel" id="stylePanel">
+          <label>Stroke <input type="color" id="strokeColor" value="#e11d48" /></label>
+          <label>Fill <input type="color" id="fillColor" value="#fb7185" /></label>
+          <label><input type="checkbox" id="fillEnabled" /> Use fill</label>
+          <label>Width <input type="range" id="strokeWidth" min="1" max="16" value="3" /></label>
+        </div>
+        <div class="tool-panel" id="formatPanel" hidden></div>
+        <div class="emoji-grid" id="emojiGrid" hidden></div>
+      </aside>
+      <main class="stage" id="stage">
+        <canvas id="canvas"></canvas>
+      </main>
+    </div>
+    <script type="module" src="/src/pages/editor/main.ts"></script>
+  </body>
+</html>

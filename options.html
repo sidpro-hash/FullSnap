@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FullSnap Options</title>
+    <link rel="stylesheet" href="/src/pages/shared.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="/icons/icon32.png" alt="" />
+        FullSnap Options
+      </div>
+    </header>
+    <main class="page">
+      <section class="card">
+        <h1>Capture and export</h1>
+        <p class="muted">These settings stay on this browser. FullSnap does not upload screenshots.</p>
+        <form id="optionsForm">
+          <label class="field">
+            <span>Image format</span>
+            <select name="imageFormat">
+              <option value="png">PNG</option>
+              <option value="jpeg">JPEG</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>JPEG quality: <output id="qualityLabel"></output></span>
+            <input type="range" name="jpegQuality" min="50" max="100" step="1" />
+            <small class="muted">Used for JPEG images and smaller PDFs. New captures use the new value.</small>
+          </label>
+          <label class="field">
+            <span>PDF paper size</span>
+            <select name="pdfPaper">
+              <option value="letter-portrait">US Letter portrait</option>
+              <option value="letter-landscape">US Letter landscape</option>
+              <option value="legal-portrait">US Legal portrait</option>
+              <option value="legal-landscape">US Legal landscape</option>
+              <option value="a4-portrait">A4 portrait</option>
+              <option value="a4-landscape">A4 landscape</option>
+              <option value="full">Full image, one page</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Download folder inside Downloads</span>
+            <input type="text" name="downloadDirectory" placeholder="FullSnap" />
+          </label>
+          <label class="field">
+            <span>File name</span>
+            <input type="text" name="filenameTemplate" maxlength="200" />
+            <small class="muted">You can use {site}, {path}, {title}, {date}, and {time}. Example: <span id="filenamePreview"></span></small>
+          </label>
+          <label class="field"><span><input type="checkbox" name="smallerPdfs" /> Smaller PDFs (uses JPEG for photo-heavy pages)</span></label>
+          <label class="field"><span><input type="checkbox" name="smartPdfSplit" /> Smart PDF page splitting</span></label>
+          <label class="field"><span><input type="checkbox" name="pdfUrlDate" /> Add URL and date/time to PDFs</span></label>
+          <label class="field"><span><input type="checkbox" name="saveAs" /> Show Save as dialog</span></label>
+          <label class="field"><span><input type="checkbox" name="autoDownload" /> Auto-download files after capture</span></label>
+          <label class="field"><span><input type="checkbox" name="fitGoogleDocsCopy" /> Fit copies to Google Docs limits</span></label>
+          <div class="row">
+            <button class="btn primary" type="submit">Save options</button>
+            <span class="muted" id="saved" hidden>Saved.</span>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="/src/pages/options/main.ts"></script>
+  </body>
+</html>

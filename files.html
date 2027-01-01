@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FullSnap Files</title>
+    <link rel="stylesheet" href="/src/pages/shared.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="/icons/icon32.png" alt="" />
+        FullSnap Files
+      </div>
+      <div class="spacer"></div>
+      <button class="btn ghost" id="clearBtn">Delete all</button>
+    </header>
+    <main class="page">
+      <section class="card">
+        <h1>Saved screenshots</h1>
+        <p class="muted">History stays on this browser only.</p>
+        <div class="files-list" id="list"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/pages/files/main.ts"></script>
+  </body>
+</html>

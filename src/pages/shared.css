@@ -1,0 +1,179 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f7f7;
+  --panel: #ffffff;
+  --ink: #12211f;
+  --muted: #5b6b68;
+  --line: #d7e2df;
+  --brand: #0f766e;
+  --brand-dark: #115e59;
+  --danger: #b42318;
+  --shadow: 0 10px 30px rgba(18, 33, 31, 0.08);
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #102422;
+  color: #ecfdf5;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.brand img {
+  width: 22px;
+  height: 22px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #1b3b37;
+  color: #ecfdf5;
+}
+
+.btn:hover {
+  background: #245049;
+}
+
+.btn.primary {
+  background: var(--brand);
+}
+
+.btn.primary:hover {
+  background: var(--brand-dark);
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid #2d5550;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.preview-wrap {
+  overflow: auto;
+  background: #dbe7e4;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.preview-wrap img {
+  max-width: 100%;
+  height: auto;
+  box-shadow: var(--shadow);
+  background: white;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+label.field {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+}
+
+label.field span {
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  max-width: 420px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+label.field input[type="range"] {
+  width: 100%;
+  max-width: 420px;
+}
+
+.files-list {
+  display: grid;
+  gap: 12px;
+}
+
+.file-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

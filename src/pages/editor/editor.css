@@ -1,0 +1,115 @@
+body {
+  overflow: hidden;
+}
+
+.editor-bar {
+  position: relative;
+}
+
+.menu {
+  position: relative;
+}
+
+.dropdown[hidden],
+.tool-panel[hidden],
+.emoji-grid[hidden] {
+  display: none !important;
+}
+
+.dropdown {
+  position: absolute;
+  top: 42px;
+  left: 0;
+  min-width: 210px;
+  background: white;
+  color: #12211f;
+  border: 1px solid #d7e2df;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(18, 33, 31, 0.16);
+  padding: 6px;
+  z-index: 20;
+}
+
+.dropdown button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  border: 0;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.dropdown button:hover {
+  background: #ecfdf5;
+}
+
+.editor-shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  height: calc(100vh - 58px);
+}
+
+.layers {
+  background: white;
+  border-right: 1px solid #d7e2df;
+  padding: 14px;
+  overflow: auto;
+}
+
+.layers h2 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.layer-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.layer-item.active,
+.layer-item:hover {
+  background: #ecfdf5;
+}
+
+.tool-panel,
+.emoji-grid {
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.emoji-grid {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.emoji-grid button {
+  border: 1px solid #d7e2df;
+  background: #f8fafc;
+  border-radius: 8px;
+  font-size: 18px;
+  padding: 4px;
+}
+
+.stage {
+  overflow: auto;
+  background: #d5e2de;
+  padding: 24px;
+}
+
+#canvas {
+  display: block;
+  background: white;
+  box-shadow: 0 10px 30px rgba(18, 33, 31, 0.12);
+  transform-origin: top left;
+}
+
+kbd {
+  color: #5b6b68;
+  font-size: 12px;
+}
